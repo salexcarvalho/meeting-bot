@@ -1,0 +1,70 @@
+name: CI
+
+# Repositório público: roda só em runners hospedados pelo GitHub (ubuntu-latest).
+# Nunca usar runner self-hosted aqui nem pull_request_target: PR de fork executaria código de terceiro.
+on:
+  pull_request:
+  push:
+    branches: [develop, homolog, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: Node (tipos, testes, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # test/openrouter-asr.test.ts chama o ffmpeg do sistema.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # Os demais pacotes importam @meeting-bot/contracts pelo dist; sem build o typecheck não resolve.
+      - run: npm run build -w @meeting-bot/contracts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  test-db:
+    name: Backend com Postgres (pgvector)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w @meeting-bot/contracts
+      # O teste de voz do agente valida o áudio com o ffmpeg do sistema.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # O script sobe um container descartável e constrói docker/postgres na primeira execução.
+      - run: npm run test:db -w @meeting-bot/backend
+
+  host-agent:
+    name: Host-agent (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: pytest
+        working-directory: apps/host-agent
+        run: uv run pytest -q
