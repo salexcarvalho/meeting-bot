@@ -83,7 +83,7 @@ const liveItem = (over: Partial<Item>): Item => ({
   evidence: [{ segmentId: null, start: 31, end: 50, channel: "remote", quote: null }],
   createdAt: "",
   updatedAt: "",
-  reviewedBy: "sergio",
+  reviewedBy: "marcio",
   reviewedAt: "",
   generatedBy: null,
   ...over,
@@ -96,7 +96,7 @@ function setup(initial: Item[], opts: { regenerating?: boolean; extractItems?: b
     loadContext: async () => ({
       title: "Reunião",
       project: null,
-      participants: ["Sérgio"],
+      participants: ["Márcio"],
       liveSummary: null,
       analysisSummary: null,
       regenerating: Boolean(opts.regenerating),

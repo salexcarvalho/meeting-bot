@@ -9,7 +9,7 @@ Roteiro para provar a feature de ponta a ponta depois de implementada. Contratos
   up -d --build`, login em `http://127.0.0.1:3000`.
 - **Antes de aplicar no banco real:** conferir que nenhuma reunião está em processamento (transcrevendo, gerando ata,
   em gravação) e só então reiniciar o backend. Fazer backup (`pg_dump`). A migração é aditiva, mas roda a cada boot.
-- Dois usuários para o teste de isolamento: o dono (`sergio`) e outro com papel USER (`npm run user:create -- <nome>`
+- Dois usuários para o teste de isolamento: o dono (`marcio`) e outro com papel USER (`npm run user:create -- <nome>`
   no container do backend), mais um ADMIN e um VIEWER para os casos de acesso.
 
 ## Testes automatizados

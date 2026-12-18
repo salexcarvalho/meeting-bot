@@ -44,7 +44,7 @@ Usuário: …
 Assistente: …
 
 TRECHOS:
-[1] Reunião "<título>" — 12/11/2026 — transcrição 00:14:32–00:15:40 — Falante: Sérgio
+[1] Reunião "<título>" — 12/11/2026 — transcrição 00:14:32–00:15:40 — Falante: Márcio
 <conteúdo>
 [2] Reunião "<título>" — 12/11/2026 — item decisão (proposto pela IA)
 <conteúdo>

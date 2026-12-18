@@ -282,7 +282,7 @@ Cada usuario tiene su propia configuración:
 | Variable | Predeterminado | Uso |
 |---|---|---|
 | `AGENT_TOKEN` | — | Secreto compartido con el host-agent (≥ 32 caracteres) |
-| `USER_DISPLAY_NAME` | `Sérgio` | Nombre del canal del micrófono |
+| `USER_DISPLAY_NAME` | `Usuário` | Nombre del canal del micrófono |
 | `APP_TIMEZONE` | `America/Sao_Paulo` | Zona horaria de la agenda y del acta |
 | `WORKING_DAYS` | `1,2,3,4,5` | Días con agenda (ISO, 1 = lunes … 7 = domingo). Fuera de ellos no hay recordatorio ni grabación automática |
 | `ASR_MODEL` / `ASR_COMPUTE_TYPE` | `large-v3-turbo` / `int8_float16` | Whisper en el worker |

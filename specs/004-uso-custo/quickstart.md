@@ -15,7 +15,7 @@ npm run test:e2e                                      # Playwright desktop + cel
 
 ## Manual (navegador real)
 
-Contas: `sergio` (SUPER_ADMIN), um usuário comum `ana` e um `viewer`. Subir com
+Contas: `marcio` (SUPER_ADMIN), um usuário comum `ana` e um `viewer`. Subir com
 `docker --context default compose up -d --build` (somente em ambiente de teste; não fazer deploy
 com reunião em processamento).
 
@@ -46,12 +46,12 @@ nulo; a falha com `success = false` e `error_code` curto; nenhuma coluna com tex
 1. Como `ana`: Configurações > Consumo de IA. Conferir totais, quebras por finalidade/provedor/
    modelo, série diária, ASR local × externo e a lista de chamadas.
 2. Trocar para o mês anterior e para um intervalo; filtrar "falhas".
-3. Como `sergio`, abrir o próprio painel: não aparece nada de `ana`.
+3. Como `marcio`, abrir o próprio painel: não aparece nada de `ana`.
 4. Compartilhar uma reunião de `ana` com `viewer`: o painel do `viewer` continua vazio.
 
 ### 4. Painel de admin (US4)
 
-1. Como `sergio`: Administração > Uso de IA. Ver o total da instância e a quebra por usuário.
+1. Como `marcio`: Administração > Uso de IA. Ver o total da instância e a quebra por usuário.
 2. Abrir as ferramentas de rede do navegador: a resposta de `/api/admin/usage` não tem
    `meetingId`, `title` nem lista por reunião.
 3. Como `ana`: o item não aparece no menu; abrir `/admin/uso` redireciona; `GET /api/admin/usage`
@@ -60,10 +60,10 @@ nulo; a falha com `success = false` e `error_code` curto; nenhuma coluna com tex
 ### 5. Auditoria (US5)
 
 1. Entrar com senha errada e depois certa como `ana`; trocar a senha.
-2. Como `sergio`, redefinir a senha de `ana` (Administração > Usuários).
+2. Como `marcio`, redefinir a senha de `ana` (Administração > Usuários).
 3. Como `ana`: Configurações > Segurança mostra a falha (com IP), a entrada, a troca de senha e
-   "administrador redefiniu sua senha"; nada de `sergio` além disso.
-4. Como `sergio`: Administração > Auditoria mostra todos esses eventos, filtráveis; sem títulos.
+   "administrador redefiniu sua senha"; nada de `marcio` além disso.
+4. Como `marcio`: Administração > Auditoria mostra todos esses eventos, filtráveis; sem títulos.
 
 ### 6. Retenção e histórico (US6)
 

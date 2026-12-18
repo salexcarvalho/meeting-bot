@@ -17,7 +17,7 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 ORGANIZER;CN=Maria Souza:mailto:maria.souza@exemplo.gov.br
-ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN=Sérgio Carvalho:mailto:sergio@exemplo.gov.br
+ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN=Márcio Lima:mailto:marcio@exemplo.gov.br
 ATTENDEE;ROLE=OPT-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN=Marcos Lima:mailto:marcos@exemplo.gov.br
 DESCRIPTION;LANGUAGE=pt-BR:Pauta: integração do Portal SES com a regulação.\n\n___
  _____________________________________________________________________\nRe

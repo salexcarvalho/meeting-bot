@@ -69,7 +69,7 @@ Restrições e índices:
   "meetingDate": "2026-11-12T13:00:00Z",
   "itemType": "pendencia",
   "itemDescription": "Enviar o desenho da integração até 30/11",
-  "itemOwner": "Sérgio",
+  "itemOwner": "Márcio",
   "itemDue": "30/11",
   "quote": "eu mando o desenho até o dia trinta",
   "quoteStart": 1234.5,

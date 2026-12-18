@@ -227,7 +227,7 @@ tentativa de contornar o guard com maiúsculas, barras duplas e codificação.
 
 ## Assumptions
 
-- Plataforma com poucos usuários na mesma instância (hoje o `sergio` e, em breve, o sócio); sem e-mail nem
+- Plataforma com poucos usuários na mesma instância (hoje o `marcio` e, em breve, o sócio); sem e-mail nem
   integração externa de convite.
 - O destinatário já tem conta; convidar quem não tem conta está fora do escopo.
 - Reaproveita `meetings.manage` para "poder gerir compartilhamento" (sem permissão nova), porque o modo `owner`

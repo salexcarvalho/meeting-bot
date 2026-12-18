@@ -50,7 +50,7 @@ Valores fora do conjunto são ignorados (nunca quebram a tela).
 - Bloco **Origem** (se veio de item): reunião, tipo do item, trecho ("00:20:34, canal remoto") e links para o item e
   para o trecho; sem acesso à reunião, mostra só o instantâneo e a nota "Você não tem mais acesso à reunião".
   Se o item foi reaberto ou rejeitado, aviso "O item de origem está reaberto/rejeitado".
-- Histórico em linha do tempo (reaproveita o padrão de `ItemHistory`): "Prazo: 30/11 → 05/12 · Sérgio · há 2 h".
+- Histórico em linha do tempo (reaproveita o padrão de `ItemHistory`): "Prazo: 30/11 → 05/12 · Márcio · há 2 h".
 - **Excluir** pede confirmação e explica que o item de origem continua.
 - Salvar fecha e atualiza a lista e os contadores; erro mostra a mensagem do backend no próprio diálogo.
 

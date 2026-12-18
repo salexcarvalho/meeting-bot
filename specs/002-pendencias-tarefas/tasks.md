@@ -75,7 +75,7 @@ mantém 1 tarefa; um risco aprovado vira tarefa por **Virar tarefa**; item propo
 ### Tests for User Story 1
 
 - [x] T012 [P] [US1] Criar `apps/backend/test/tasks-derive.test.ts`: `deriveTitle` (frase curta, vários pontos, 300 caracteres cortados em palavra com `…`, texto de uma palavra, quebra de linha) e `parseDueText` (`30/11`, `30/11/2026`, `2026-11-30`, "até 5/12", "hoje", "amanhã", ano seguinte quando `dd/mm` cai antes da reunião, "sexta-feira", "semana que vem", "fim do mês" → só `hint`, entrada vazia)
-- [x] T013 [P] [US1] Criar `apps/backend/test/tasks-identity.test.ts`: `isSelfOwner` (eu, "eu mesmo", usuário, nome de exibição, e-mail, primeiro nome com 3+ letras; rejeita "João", "Sérgio Lima" quando o usuário é "Sérgio Alexandre", token de 2 letras, texto vazio)
+- [x] T013 [P] [US1] Criar `apps/backend/test/tasks-identity.test.ts`: `isSelfOwner` (eu, "eu mesmo", usuário, nome de exibição, e-mail, primeiro nome com 3+ letras; rejeita "João", "Márcio Souza" quando o usuário é "Márcio Antonio", token de 2 letras, texto vazio)
 - [x] T014 [P] [US1] Criar `apps/backend/test/db/tarefas-origem.test.ts` com os casos de criação a partir de item: aprovado cria com título, descrição, prazo, projeto e instantâneo (com a citação); `proposto` e `rejeitado` dão 409 `item_not_approved`; criar duas vezes e em corrida (`Promise.all`) gera 1 tarefa; reabrir e aprovar mantém a mesma; excluir a tarefa e aprovar de novo cria outra; tarefa parecida (Jaccard) devolve `possible_duplicate` e `force` cria; 10 chamadas a `clearUnreviewedAiItems` + nova extração deixam o número de tarefas igual (SC-002); excluir a reunião deixa `meeting_id` e `source_item_id` nulos com o instantâneo
 
 ### Implementation for User Story 1

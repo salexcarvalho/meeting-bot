@@ -90,8 +90,8 @@ describe.skipIf(!enabled)("auditoria visível (Postgres + HTTP)", async () => {
     expect(event.title).toBe("Administrador au-super alterou seu perfil");
     expect(event.actor.username).toBe("au-super");
     expect(event.target.username).toBe("au-bia");
-    const sergio = await settled("au-super", "admin_user_updated", (w) => mine(w));
-    expect(titles(sergio)).toContain("Você alterou o perfil de au-bia");
+    const marcio = await settled("au-super", "admin_user_updated", (w) => mine(w));
+    expect(titles(marcio)).toContain("Você alterou o perfil de au-bia");
   });
 
   it("redefinição de senha pelo admin: o alvo perde as sessões e o admin vê o evento", async () => {

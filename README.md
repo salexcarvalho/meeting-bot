@@ -280,7 +280,7 @@ Cada usuário tem as próprias configurações:
 | Variável | Padrão | Uso |
 |---|---|---|
 | `AGENT_TOKEN` | — | Segredo compartilhado com o host-agent (≥ 32 caracteres) |
-| `USER_DISPLAY_NAME` | `Sérgio` | Nome do canal do microfone |
+| `USER_DISPLAY_NAME` | `Usuário` | Nome do canal do microfone |
 | `APP_TIMEZONE` | `America/Sao_Paulo` | Fuso da agenda e da ata |
 | `WORKING_DAYS` | `1,2,3,4,5` | Dias com agenda (ISO, 1 = segunda … 7 = domingo). Fora deles não há lembrete nem gravação automática |
 | `ASR_MODEL` / `ASR_COMPUTE_TYPE` | `large-v3-turbo` / `int8_float16` | Whisper no worker |

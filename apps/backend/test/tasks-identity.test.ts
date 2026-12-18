@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { isSelfOwner } from "../src/tasks/identity";
 
-const USER = { username: "sergio", displayName: "Sérgio", realName: "Sérgio Alexandre", email: "sergio.alexandre@example.org" };
+const USER = { username: "marcio", displayName: "Márcio", realName: "Márcio Antonio", email: "marcio.antonio@example.org" };
 
 describe("isSelfOwner", () => {
-  it.each(["eu", "Eu mesmo", "eu mesma", "sergio", "Sérgio", "SÉRGIO ALEXANDRE", "sergio.alexandre@example.org", "sergio alexandre"])(
+  it.each(["eu", "Eu mesmo", "eu mesma", "marcio", "Márcio", "MÁRCIO ANTONIO", "marcio.antonio@example.org", "marcio antonio"])(
     "reconhece %s como o próprio usuário",
     (text) => {
       expect(isSelfOwner(text, USER)).toBe(true);
@@ -12,10 +12,10 @@ describe("isSelfOwner", () => {
   );
 
   it("reconhece o primeiro nome do nome real", () => {
-    expect(isSelfOwner("Sérgio", { username: "sa", realName: "Sérgio Alexandre" })).toBe(true);
+    expect(isSelfOwner("Márcio", { username: "sa", realName: "Márcio Antonio" })).toBe(true);
   });
 
-  it.each(["João", "Sérgio Lima", "Maria Souza", "Se", "", "   ", "equipe"])("rejeita %j", (text) => {
+  it.each(["João", "Márcio Souza", "Maria Souza", "Se", "", "   ", "equipe"])("rejeita %j", (text) => {
     expect(isSelfOwner(text, USER)).toBe(false);
   });
 

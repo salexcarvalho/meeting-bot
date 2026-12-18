@@ -43,7 +43,7 @@ atrasaria a parte que dá valor imediato. Eles ganham uma spec própria (`specs/
 
 ### User Story 1 - Aprovar uma pendência e ela virar tarefa (Priority: P1)
 
-O Sérgio revisa os itens de uma reunião. Ao **aprovar** uma pendência, ela passa a existir também como tarefa na
+O Márcio revisa os itens de uma reunião. Ao **aprovar** uma pendência, ela passa a existir também como tarefa na
 lista dele, com título, descrição, prazo (quando o prazo dito é inequívoco), projeto da reunião e link de volta para
 o item e o trecho da transcrição de onde veio. Nos outros tipos aprovados (risco, requisito, débito técnico…) ele
 pode escolher **Virar tarefa**. Reprocessar a reunião, reabrir e aprovar de novo ou aprovar itens parecidos não cria
@@ -52,7 +52,7 @@ tarefa repetida.
 **Why this priority**: é o elo que falta entre a ata e o trabalho; sem ele a pendência morre dentro da reunião.
 
 **Independent Test**: numa reunião com a chave "Itens" ligada e uma pendência proposta ("Enviar o desenho da
-integração até 30/11", responsável Sérgio), aprovar o item e conferir que a tarefa aparece uma única vez, com prazo
+integração até 30/11", responsável Márcio), aprovar o item e conferir que a tarefa aparece uma única vez, com prazo
 30/11, e que "Gerar ata" de novo mantém uma só tarefa.
 
 **Acceptance Scenarios**:
@@ -197,7 +197,7 @@ cartão mostra 2 / 1 / 3 e os links filtram a lista correspondente.
   nada é cancelado sozinho (decisão humana).
 - **Prazo dito ambíguo** ("semana que vem", "fim do mês", "sexta"): não vira data; o texto fica como prazo dito.
 - **Prazo dito em formato `dd/mm`:** o ano é o da reunião; se a data cair antes do dia da reunião, usa o ano seguinte.
-- **Responsável com nome parecido com o do usuário** ("Sérgio" para "Sérgio Alexandre"): reconhece só correspondência
+- **Responsável com nome parecido com o do usuário** ("Márcio" para "Márcio Antonio"): reconhece só correspondência
   de nome inteiro, usuário, e-mail, ou primeiro nome com 3+ letras; na dúvida, não cria automaticamente.
 - **Reunião sem a chave "Itens":** não há itens nem tarefas automáticas; tarefa manual ligada a ela continua válida.
 - **Reunião excluída:** a ligação vira nula e a tarefa mantém o instantâneo (título da reunião, data, tipo e
@@ -371,7 +371,7 @@ para a tarefa do destinatário?
 
 - A feature usa as estruturas existentes: `meeting_items`, `item_evidence`, `meeting_shares`, `projects`, RBAC e
   `visibleMeetingsSql`; nenhuma ferramenta de migração nova.
-- O dono da máquina ainda é o único usuário real (`sergio`); a modelagem multiusuário vale para o sócio e para
+- O dono da máquina ainda é o único usuário real (`marcio`); a modelagem multiusuário vale para o sócio e para
   testes, e **não há tela de compartilhamento** hoje. O comportamento de compartilhamento é verificado com linhas em
   `meeting_shares` nos testes; a tela de compartilhar é outra entrega.
 - Os 5 status e as 4 prioridades são proposta desta spec (uso comum de quadros Kanban); mudam só nas constantes de

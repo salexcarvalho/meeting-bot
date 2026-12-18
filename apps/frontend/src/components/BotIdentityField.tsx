@@ -55,7 +55,7 @@ export function BotIdentityField({
             required
             value={value.customName ?? ""}
             onChange={(e) => onChange({ mode: "custom", customName: e.target.value })}
-            placeholder="Ex.: Ata do Sérgio"
+            placeholder="Ex.: Ata do Márcio"
           />
         </label>
       )}

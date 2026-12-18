@@ -52,7 +52,7 @@ export function ProfileTab({ me, setMe }: { me: MeResponse; setMe: SetMe }) {
             maxLength={120}
             autoComplete="name"
             onChange={(e) => setForm({ ...form, realName: e.target.value })}
-            placeholder="Ex.: Sérgio Alex Carvalho"
+            placeholder="Ex.: Márcio Antonio Lima"
           />
         </label>
         <label>
@@ -62,7 +62,7 @@ export function ProfileTab({ me, setMe }: { me: MeResponse; setMe: SetMe }) {
             maxLength={60}
             autoComplete="nickname"
             onChange={(e) => setForm({ ...form, displayName: e.target.value })}
-            placeholder="Ex.: Sérgio"
+            placeholder="Ex.: Márcio"
           />
           <span className="field-hint">Vazio usa o nome real (ou o usuário).</span>
         </label>
@@ -74,7 +74,7 @@ export function ProfileTab({ me, setMe }: { me: MeResponse; setMe: SetMe }) {
             maxLength={254}
             autoComplete="email"
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            placeholder="Ex.: sergio@empresa.com"
+            placeholder="Ex.: marcio@empresa.com"
           />
           <span className="field-hint">O mesmo dos convites (Outlook/Teams): reconhece você entre os participantes e não repete seu nome na ata.</span>
         </label>

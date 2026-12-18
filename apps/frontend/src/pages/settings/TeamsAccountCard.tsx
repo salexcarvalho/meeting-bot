@@ -60,9 +60,9 @@ export function TeamsAccountCard({ me, setMe, readOnly }: { me: MeResponse; setM
           maxLength={60}
           disabled={busy || readOnly}
           onChange={(e) => setName(e.target.value)}
-          placeholder='Ex.: Ata do Sérgio'
+          placeholder='Ex.: Ata do Márcio'
         />
-        <span className="field-hint">Precisa dizer que é a ata (ex.: "Ata do Sérgio"). Ajuste na conta da Microsoft se preciso.</span>
+        <span className="field-hint">Precisa dizer que é a ata (ex.: "Ata do Márcio"). Ajuste na conta da Microsoft se preciso.</span>
       </label>
       <label>
         Arquivo da sessão

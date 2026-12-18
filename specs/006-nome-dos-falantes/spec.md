@@ -23,7 +23,7 @@ convidado não mostre; Graph/API de reunião; fala de pessoa fora da chamada (sa
 
 ### User Story 1 - Falantes da transcrição final já saem com o nome (Priority: P1)
 
-O Sérgio coloca o assistente numa reunião do Teams (ou do Meet) com cinco pessoas. O assistente entra,
+O Márcio coloca o assistente numa reunião do Teams (ou do Meet) com cinco pessoas. O assistente entra,
 grava e, durante a chamada, anota quem aparece falando e em que momento do áudio. Depois do passe final,
 a página da reunião já mostra "Maria Souza", "João Lima"… no lugar de "Speaker 1", "Speaker 2". Ele só
 corrige o que estiver errado.
