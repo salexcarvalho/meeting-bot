@@ -29,6 +29,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Os demais pacotes importam @meeting-bot/contracts pelo dist; sem build o typecheck não resolve.
+      - run: npm run build -w @meeting-bot/contracts
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
@@ -46,6 +48,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run build -w @meeting-bot/contracts
       # O script sobe um container descartável e constrói docker/postgres na primeira execução.
       - run: npm run test:db -w @meeting-bot/backend
 
