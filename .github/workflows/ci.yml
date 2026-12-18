@@ -51,6 +51,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build -w @meeting-bot/contracts
+      # O teste de voz do agente valida o áudio com o ffmpeg do sistema.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       # O script sobe um container descartável e constrói docker/postgres na primeira execução.
       - run: npm run test:db -w @meeting-bot/backend
 
