@@ -63,7 +63,7 @@ sudo bash scripts/setup-host.sh          # NVIDIA Container Toolkit + pulseaudio
 cp .env.example .env                     # fill in POSTGRES_PASSWORD and AGENT_TOKEN
 export DOCKER_CONTEXT=default            # always the native Engine
 docker compose up -d --build
-docker compose exec backend npm run user:create -- sergio --role=SUPER_ADMIN
+docker compose exec backend npm run user:create -- admin --role=SUPER_ADMIN
 apps/host-agent/install.sh               # desktop service (systemd --user)
 ```
 
@@ -135,7 +135,7 @@ Without a token, the meeting audio shows up as "Remoto" ("Remote"). The micropho
 ### During the Meeting
 
 - At the scheduled time, the **assistant** joins every meeting with a Teams/Meet link that isn't marked
-  "Não gravar" ("Don't record"), with the configured name, which already says it is the minutes (e.g., "Ata do Sérgio"). Admit it from the waiting room.
+  "Não gravar" ("Don't record"), with the configured name, which already says it is the minutes (e.g., "Ata do usuário"). Admit it from the waiting room.
   - It joins muted and without a camera; the meeting shows the initials of the name (guests have no photo).
   - If the network drops while opening the link, it retries (3 attempts). A meeting that failed only because of the network is resent automatically, within the scheduled time, up to 3 times with 1 min between them.
   - The transcription appears live on the meeting page, along with the architect agent and the running summary.
@@ -242,13 +242,13 @@ explains the path (an administrator resets it under Configurações > Usuários 
 `npm run user:passwd`). There's no email recovery: nothing leaves the machine.
 
 The name in the room follows **Configurações > Reuniões** ("Settings > Meetings"): my name, the agent's name, or a
-custom name. There's no suffix: the name needs to say it's the meeting minutes (e.g., "Ata do Sérgio" ("Sérgio's
+custom name. There's no suffix: the name needs to say it's the meeting minutes (e.g., "Ata do usuário" ("the user's
 minutes")), and a name without "ata" ("minutes"), "gravação" ("recording"), or "transcrição" ("transcript") is
 entered as "Ata de <nome>" ("<name>'s minutes"). An anonymous guest has no photo on Meet/Teams: the name's initials
 show up. With `BOT_CAMERA=true`, the assistant turns on a virtual camera with the agent's avatar (a still image),
 but on the call this becomes a video frame.
 
-**Agent account on Teams** (Configurações > Meu agente, "Settings > My agent"): without it, the assistant joins Teams as a guest with no account, and Teams flags that. With a Microsoft account **dedicated to the agent** (never your own), it joins signed in and shows up under the account's name, which must also say it's the minutes (e.g., "Ata do Sérgio"; the system reads the account's real name from the session and rejects one that doesn't say so, including a person's own account).
+**Agent account on Teams** (Configurações > Meu agente, "Settings > My agent"): without it, the assistant joins Teams as a guest with no account, and Teams flags that. With a Microsoft account **dedicated to the agent** (never your own), it joins signed in and shows up under the account's name, which must also say it's the minutes (e.g., "Ata do usuário"; the system reads the account's real name from the session and rejects one that doesn't say so, including a person's own account).
 1. On the project machine: `npm run teams:login`. In the browser that opens, sign in with the agent's account and choose "Stay signed in"; go back to the terminal and press Enter. This produces the `teams-session.json` file.
 2. In My agent, enter the account name and upload the file. Then delete the file: it is as sensitive as a password.
 3. The password never goes through the system. Only the session is kept, encrypted (AES-256-GCM, key derived from `AGENT_TOKEN`) and per user; changing `AGENT_TOKEN` means connecting again. On every meeting Teams renews the session and the system stores the new one.
@@ -506,3 +506,8 @@ required tests, and rules that no change can break. Security issues:
 
 [GNU Affero General Public License v3.0 or later](LICENSE). Anyone who modifies and offers the system
 as a service, including over the web, must make the source code of the changes available.
+
+## Credits
+
+The project uses Whisper (via faster-whisper), pyannote.audio, PyTorch and other third-party libraries.
+The list, with their licenses, is in [NOTICE.md](NOTICE.md) (in Portuguese).

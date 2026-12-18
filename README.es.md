@@ -63,7 +63,7 @@ sudo bash scripts/setup-host.sh          # NVIDIA Container Toolkit + pulseaudio
 cp .env.example .env                     # completa POSTGRES_PASSWORD y AGENT_TOKEN
 export DOCKER_CONTEXT=default            # siempre el Engine nativo
 docker compose up -d --build
-docker compose exec backend npm run user:create -- sergio --role=SUPER_ADMIN
+docker compose exec backend npm run user:create -- admin --role=SUPER_ADMIN
 apps/host-agent/install.sh               # servicio de escritorio (systemd --user)
 ```
 
@@ -135,7 +135,7 @@ Sin token, el audio de la reunión aparece como "Remoto". El micrófono siempre 
 ### Durante la reunión
 
 - A la hora programada, el **asistente** entra a toda reunión con enlace de Teams/Meet que no esté marcada
-  "Não gravar", con el nombre configurado, que ya dice que es el acta (ej.: "Ata do Sérgio"). Admítelo en la sala de espera.
+  "Não gravar", con el nombre configurado, que ya dice que es el acta (ej.: "Ata do usuário"). Admítelo en la sala de espera.
   - Entra en silencio y sin cámara; la reunión muestra las iniciales del nombre (el invitado no tiene foto).
   - Si la red se cae al abrir el enlace, reintenta (3 veces). Una reunión que falló solo por la red se reenvía sola, dentro del horario, hasta 3 veces con 1 min entre ellas.
   - La transcripción aparece en vivo en la página de la reunión, con el agente arquitecto y el resumen actual.
@@ -242,9 +242,9 @@ En la pantalla de inicio de sesión, el ícono del ojo muestra la contraseña es
 ("Configuración > Usuarios"); si estás solo, usa `npm run user:passwd`). No hay recuperación por correo
 electrónico: nada sale de la máquina.
 
-El nombre en la sala sigue **Configurações > Reuniões** ("Configuración > Reuniones"): mi nombre, nombre del agente o un nombre personalizado. No hay sufijo: el nombre debe decir que es el acta (ej.: "Ata do Sérgio" ("Acta de Sérgio")), y un nombre sin "ata" ("acta"), "gravação" ("grabación") o "transcrição" ("transcripción") entra como "Ata de <nome>" ("Acta de <nombre>"). El invitado anónimo no tiene foto en Meet/Teams: aparecen las iniciales del nombre. Con `BOT_CAMERA=true` el asistente enciende una cámara virtual con el avatar del agente (imagen fija), pero en la llamada eso se convierte en un cuadro de video.
+El nombre en la sala sigue **Configurações > Reuniões** ("Configuración > Reuniones"): mi nombre, nombre del agente o un nombre personalizado. No hay sufijo: el nombre debe decir que es el acta (ej.: "Ata do usuário" ("Acta del usuario")), y un nombre sin "ata" ("acta"), "gravação" ("grabación") o "transcrição" ("transcripción") entra como "Ata de <nome>" ("Acta de <nombre>"). El invitado anónimo no tiene foto en Meet/Teams: aparecen las iniciales del nombre. Con `BOT_CAMERA=true` el asistente enciende una cámara virtual con el avatar del agente (imagen fija), pero en la llamada eso se convierte en un cuadro de video.
 
-**Cuenta del agente en Teams** (Configurações > Meu agente, "Configuración > Mi agente"): sin ella, el asistente entra a Teams como invitado sin cuenta, y Teams lo marca. Con una cuenta Microsoft **solo del agente** (nunca la tuya), entra con sesión iniciada y aparece con el nombre de la cuenta, que también debe decir que es el acta (ej.: "Ata do Sérgio"; el sistema lee el nombre real de la cuenta en la sesión y rechaza la que no lo dice, incluida la cuenta de una persona).
+**Cuenta del agente en Teams** (Configurações > Meu agente, "Configuración > Mi agente"): sin ella, el asistente entra a Teams como invitado sin cuenta, y Teams lo marca. Con una cuenta Microsoft **solo del agente** (nunca la tuya), entra con sesión iniciada y aparece con el nombre de la cuenta, que también debe decir que es el acta (ej.: "Ata do usuário"; el sistema lee el nombre real de la cuenta en la sesión y rechaza la que no lo dice, incluida la cuenta de una persona).
 1. En la máquina del proyecto: `npm run teams:login`. En el navegador que se abra, entra con la cuenta del agente y elige "Mantener la sesión iniciada"; vuelve a la terminal y pulsa Enter. Se genera el archivo `teams-session.json`.
 2. En Mi agente, indica el nombre de la cuenta y sube el archivo. Después borra el archivo: vale como una contraseña.
 3. La contraseña nunca pasa por el sistema. Solo se guarda la sesión, cifrada (AES-256-GCM, clave derivada de `AGENT_TOKEN`) y por usuario; cambiar `AGENT_TOKEN` exige conectar de nuevo. En cada reunión Teams renueva la sesión y el sistema guarda la nueva.
@@ -501,3 +501,8 @@ pruebas requeridas y reglas que ningún cambio puede romper. Fallas de seguridad
 
 [GNU Affero General Public License v3.0 o posterior](LICENSE). Quien modifique y ofrezca el sistema
 como servicio, incluso por la web, debe poner a disposición el código fuente de los cambios.
+
+## Créditos
+
+El proyecto usa Whisper (vía faster-whisper), pyannote.audio, PyTorch y otras bibliotecas de terceros.
+La lista, con sus licencias, está en [NOTICE.md](NOTICE.md) (en portugués).

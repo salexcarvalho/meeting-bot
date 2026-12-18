@@ -63,7 +63,7 @@ sudo bash scripts/setup-host.sh          # NVIDIA Container Toolkit + pulseaudio
 cp .env.example .env                     # preencha POSTGRES_PASSWORD e AGENT_TOKEN
 export DOCKER_CONTEXT=default            # sempre o Engine nativo
 docker compose up -d --build
-docker compose exec backend npm run user:create -- sergio --role=SUPER_ADMIN
+docker compose exec backend npm run user:create -- admin --role=SUPER_ADMIN
 apps/host-agent/install.sh               # serviço do desktop (systemd --user)
 ```
 
@@ -134,7 +134,7 @@ Sem token, o áudio da reunião aparece como "Remoto". O microfone é sempre voc
 ### Durante a reunião
 
 - No horário, o **assistente** entra em toda reunião com link do Teams/Meet que não esteja marcada
-  "Não gravar", com o nome configurado, que já diz que é a ata (ex.: "Ata do Sérgio"). Admita-o na sala de espera.
+  "Não gravar", com o nome configurado, que já diz que é a ata (ex.: "Ata do usuário"). Admita-o na sala de espera.
   - Ele entra mudo e sem câmera; a reunião mostra as iniciais do nome (convidado não tem foto).
   - Se a rede cair ao abrir o link, ele tenta de novo (3 vezes). Reunião que falhou só por rede é reenviada sozinha, dentro do horário, até 3 vezes com 1 min entre elas.
   - A transcrição aparece ao vivo na página da reunião, com o agente arquiteto e o resumo corrente.
@@ -240,9 +240,9 @@ Na tela de login, o olho mostra a senha digitada e "Esqueceu sua senha?" explica
 administrador redefine em Configurações > Usuários; sozinho, use `npm run user:passwd`). Não há
 recuperação por e-mail: nada sai da máquina.
 
-O nome na sala segue **Configurações > Reuniões**: meu nome, nome do agente ou um nome personalizado. Não há sufixo: o nome precisa dizer que é a ata (ex.: "Ata do Sérgio"), e um nome sem "ata", "gravação" ou "transcrição" entra como "Ata de <nome>". Convidado anônimo não tem foto no Meet/Teams: aparecem as iniciais do nome. Com `BOT_CAMERA=true` o assistente liga uma câmera virtual com o avatar do agente (imagem parada), mas na chamada isso vira um quadro de vídeo.
+O nome na sala segue **Configurações > Reuniões**: meu nome, nome do agente ou um nome personalizado. Não há sufixo: o nome precisa dizer que é a ata (ex.: "Ata do usuário"), e um nome sem "ata", "gravação" ou "transcrição" entra como "Ata de <nome>". Convidado anônimo não tem foto no Meet/Teams: aparecem as iniciais do nome. Com `BOT_CAMERA=true` o assistente liga uma câmera virtual com o avatar do agente (imagem parada), mas na chamada isso vira um quadro de vídeo.
 
-**Conta do agente no Teams** (Configurações > Meu agente): sem ela, o assistente entra no Teams como convidado sem conta, e o Teams marca isso. Com uma conta Microsoft **só do agente** (nunca a sua), ele entra logado e aparece com o nome da conta, que também precisa dizer que é a ata (ex.: "Ata do Sérgio"; o sistema lê o nome real da conta na sessão e recusa quem não diz, inclusive a conta de uma pessoa).
+**Conta do agente no Teams** (Configurações > Meu agente): sem ela, o assistente entra no Teams como convidado sem conta, e o Teams marca isso. Com uma conta Microsoft **só do agente** (nunca a sua), ele entra logado e aparece com o nome da conta, que também precisa dizer que é a ata (ex.: "Ata do usuário"; o sistema lê o nome real da conta na sessão e recusa quem não diz, inclusive a conta de uma pessoa).
 1. Na máquina do projeto: `npm run teams:login`. No navegador que abrir, entre com a conta do agente e marque "Manter conectado"; volte ao terminal e aperte Enter. Sai o arquivo `teams-session.json`.
 2. Em Meu agente, informe o nome da conta e envie o arquivo. Depois apague o arquivo: ele vale como uma senha.
 3. A senha nunca passa pelo sistema. Fica só a sessão, cifrada (AES-256-GCM, chave derivada do `AGENT_TOKEN`) e por usuário; trocar o `AGENT_TOKEN` exige conectar de novo. A cada reunião o Teams renova a sessão e o sistema guarda a nova.
@@ -499,3 +499,8 @@ testes exigidos e regras que nenhuma mudança pode quebrar. Falhas de segurança
 
 [GNU Affero General Public License v3.0 ou posterior](LICENSE). Quem modificar e oferecer o sistema
 como serviço, inclusive pela web, precisa disponibilizar o código-fonte das mudanças.
+
+## Créditos
+
+O projeto usa Whisper (via faster-whisper), pyannote.audio, PyTorch e outras bibliotecas de terceiros.
+A lista, com as licenças, está em [NOTICE.md](NOTICE.md).

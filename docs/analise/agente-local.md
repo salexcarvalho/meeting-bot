@@ -109,7 +109,7 @@ Não verificado:
 |---|---|---|
 | Servidor de áudio | PipeWire 1.6 (já ativo), usado direto via `pw-record` / `pw-link` / `pw-loopback`. Instalar `pulseaudio-utils` para ter `pactl`. | — |
 | Áudio remoto | Sink virtual **"Reunião"** (null-sink + loopback para a saída real). Só o Chrome/PWA do Teams é roteado para ele, e o `pw-record` grava o monitor desse sink. | Evita gravar sons do sistema ou de outras abas. Alternativa simples para o MVP: `@DEFAULT_MONITOR@`. |
-| Seu microfone | `pw-record` em `@DEFAULT_SOURCE@` | Canal separado = "Sérgio" sem precisar de diarização. |
+| Seu microfone | `pw-record` em `@DEFAULT_SOURCE@` | Canal separado = o usuário, sem precisar de diarização. |
 | Eco (alto-falante) | `libpipewire-module-echo-cancel` (AEC WebRTC) | Só necessário sem fone. |
 | Bluetooth | Headset como saída (A2DP), microfone interno como entrada | Evita que o headset caia para o perfil HFP, de baixa qualidade. |
 | Docker | Com o **Engine nativo**, montar `/run/user/1000/pulse` funciona. Com o **Docker Desktop**, não (VM). | Mesmo assim, a captura fica no host-agent: é mais robusta. |
@@ -167,7 +167,7 @@ teste do MVP**.
 
 ### Diarização
 
-- Microfone e remoto em canais separados: "Sérgio" sai sem nenhum modelo.
+- Microfone e remoto em canais separados: a fala do usuário sai sem nenhum modelo.
 - No canal remoto: pyannote `speaker-diarization-community-1` (pyannote 4,
   licença aberta, modelo baixado do Hugging Face), no passe final.
 - Os rótulos saem como "Speaker N" e podem ser renomeados na UI; o nome
@@ -298,7 +298,7 @@ agente-reunioes/                  (monorepo; meeting-bot vira apps/meeting-bot)
 | M3 | Opener: abre o `joinUrl` no Chrome | Clicar em **Entrar** abre o Teams web na reunião |
 | M4 | AudioCaptureService: mic e remoto em streams separados; start/stop pelo alerta ou pela UI | Arquivos por canal e stream chegando no backend |
 | M5 | ASR ao vivo na GPU: VAD + faster-whisper, UI progressiva | Texto aparece em ≤ ~10–15 s da fala |
-| M6 | Passe final + diarização do canal remoto; canal mic rotulado como "Sérgio" | Transcrição final com Sérgio / Speaker N |
+| M6 | Passe final + diarização do canal remoto; canal mic rotulado como "Usuário" | Transcrição final com Usuário / Speaker N |
 | M7 | LLMProvider (Ollama, Claude) + `LOCAL_ONLY` | Com `LOCAL_ONLY=true`, chamada externa é bloqueada e registrada |
 | M8 | Ata (template §11) + análise do arquiteto pós-reunião, itens com rastreabilidade | Cada decisão abre o trecho de origem |
 | M9 | Revisão humana dos itens (aprovar, editar, rejeitar) | Status e histórico de edição persistidos |
