@@ -29,6 +29,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # test/openrouter-asr.test.ts chama o ffmpeg do sistema.
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       # Os demais pacotes importam @meeting-bot/contracts pelo dist; sem build o typecheck não resolve.
       - run: npm run build -w @meeting-bot/contracts
       - run: npm run typecheck
