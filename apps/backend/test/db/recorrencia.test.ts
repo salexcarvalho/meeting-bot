@@ -3,6 +3,16 @@ import type { User } from "../../src/types";
 
 const enabled = Boolean(process.env.TEST_DATABASE_URL);
 
+// Primeiro instante em dia útil (seg–sex, fuso da agenda) a partir de `base`: série semanal não pode
+// começar no fim de semana, senão o teste depende do dia em que roda.
+function proximoDiaUtil(base: Date): Date {
+  const weekday = (d: Date) =>
+    new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "America/Sao_Paulo" }).format(d);
+  let d = base;
+  while (["Sat", "Sun"].includes(weekday(d))) d = new Date(d.getTime() + 86_400_000);
+  return d;
+}
+
 describe.skipIf(!enabled)("recorrência manual (Postgres)", async () => {
   const { pool, createUser, getMeeting } = await import("../../src/db");
   const { migrate } = await import("../../src/schema");
@@ -59,7 +69,7 @@ describe.skipIf(!enabled)("recorrência manual (Postgres)", async () => {
   });
 
   it("cancelar só uma ocorrência não mexe nas outras da série", async () => {
-    const start = new Date(Date.now() + 48 * 3_600_000);
+    const start = proximoDiaUtil(new Date(Date.now() + 48 * 3_600_000));
     const first = await createScheduled(
       {
         title: "Revisão semanal",
