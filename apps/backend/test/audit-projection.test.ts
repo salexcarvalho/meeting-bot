@@ -3,7 +3,7 @@ import { isKnownKind, knownKinds, project, userKinds, type RawEvent } from "../s
 
 const AT = new Date("2026-11-15T12:00:00Z");
 const ana = { id: "ana-id", username: "ana" };
-const root = { id: "root-id", username: "sergio" };
+const root = { id: "root-id", username: "marcio" };
 
 function event(kind: string, detail: Record<string, unknown>, over: Partial<RawEvent> = {}): RawEvent {
   return { id: 1, at: AT, kind, detail, actor: null, target: null, ...over };
@@ -52,9 +52,9 @@ describe("projeção da auditoria", () => {
 
   it("ação de admin lida do ponto de vista do alvo, do admin e de terceiros", () => {
     const e = event("admin_user_password_reset", { target: "ana-id" }, { actor: root, target: ana });
-    expect(project(e, "ana-id").title).toBe("Administrador sergio redefiniu sua senha");
+    expect(project(e, "ana-id").title).toBe("Administrador marcio redefiniu sua senha");
     expect(project(e, "root-id").title).toBe("Você redefiniu a senha de ana");
-    expect(project(e, "outro").title).toBe("Sergio redefiniu a senha de ana");
+    expect(project(e, "outro").title).toBe("Marcio redefiniu a senha de ana");
   });
 
   it("IP só no tipo que o define; papéis e listas só com strings", () => {

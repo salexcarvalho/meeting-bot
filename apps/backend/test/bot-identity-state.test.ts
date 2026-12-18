@@ -13,25 +13,25 @@ import {
   setBotStage,
 } from "../src/bot/state";
 
-const src = { userName: "Sérgio Carvalho", agentName: "Orion", customName: "Ata da Sala 3" };
+const src = { userName: "Márcio Lima", agentName: "Orion", customName: "Ata da Sala 3" };
 
 describe("nome do bot na reunião", () => {
   it("sem sufixo: o nome diz que é a ata ou ganha \"Ata de\" na frente", () => {
-    expect(buildBotDisplayName({ ...src, mode: "user" })).toBe("Ata de Sérgio Carvalho");
+    expect(buildBotDisplayName({ ...src, mode: "user" })).toBe("Ata de Márcio Lima");
     expect(buildBotDisplayName({ ...src, mode: "agent" })).toBe("Ata de Orion");
     expect(buildBotDisplayName({ ...src, mode: "custom" })).toBe("Ata da Sala 3");
-    expect(buildBotDisplayName({ ...src, mode: "custom", customName: "Ata do Sérgio" })).toBe("Ata do Sérgio");
-    expect(buildBotDisplayName({ ...src, mode: "custom", customName: "Sérgio - gravando" })).toBe("Sérgio - gravando");
+    expect(buildBotDisplayName({ ...src, mode: "custom", customName: "Ata do Márcio" })).toBe("Ata do Márcio");
+    expect(buildBotDisplayName({ ...src, mode: "custom", customName: "Márcio - gravando" })).toBe("Márcio - gravando");
   });
 
   it("só conta como aviso a palavra ata, gravação ou transcrição", () => {
-    expect(identifiesRecorder("Ata do Sérgio")).toBe(true);
+    expect(identifiesRecorder("Ata do Márcio")).toBe(true);
     expect(identifiesRecorder("Atas - Portal SES")).toBe(true);
     expect(identifiesRecorder("Notetaker recording")).toBe(true);
     expect(identifiesRecorder("Transcrição da daily")).toBe(true);
     expect(identifiesRecorder("Beata")).toBe(false);
-    expect(identifiesRecorder("Agente de Arquitetura - Sergio")).toBe(false);
-    expect(recorderName("Agente de Arquitetura - Sergio")).toBe("Ata de Agente de Arquitetura - Sergio");
+    expect(identifiesRecorder("Agente de Arquitetura - Marcio")).toBe(false);
+    expect(recorderName("Agente de Arquitetura - Marcio")).toBe("Ata de Agente de Arquitetura - Marcio");
     expect(recorderName("🤖")).toBe("Ata de Assistente");
   });
 

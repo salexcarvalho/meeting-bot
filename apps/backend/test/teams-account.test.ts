@@ -58,9 +58,9 @@ describe("parseSession", () => {
 
 describe("validateAccountName", () => {
   it("exige que o nome diga que é a ata", () => {
-    expect(validateAccountName("  Ata do   Sérgio ")).toBe("Ata do Sérgio");
-    expect(validateAccountName("Sérgio (gravação)")).toBe("Sérgio (gravação)");
-    expect(() => validateAccountName("Sérgio Carvalho")).toThrow(/dizer que é a ata/);
+    expect(validateAccountName("  Ata do   Márcio ")).toBe("Ata do Márcio");
+    expect(validateAccountName("Márcio (gravação)")).toBe("Márcio (gravação)");
+    expect(() => validateAccountName("Márcio Lima")).toThrow(/dizer que é a ata/);
     expect(() => validateAccountName("A")).toThrow(TeamsAccountError);
     expect(() => validateAccountName("Ata " + "x".repeat(70))).toThrow(TeamsAccountError);
   });
@@ -78,32 +78,32 @@ describe("nome real da conta", () => {
     const state = parseSession(
       file(
         withTokens(
-          jwt({ name: "Ata do Sérgio", preferred_username: "ata@empresa.com" }),
-          jwt({ name: "Ata do Sérgio", upn: "ata@empresa.com" }),
+          jwt({ name: "Ata do Márcio", preferred_username: "ata@empresa.com" }),
+          jwt({ name: "Ata do Márcio", upn: "ata@empresa.com" }),
           jwt({ name: "Outro Nome" }),
           "eyJinvalido.eyJinvalido.xxxxx",
         ),
       ),
     );
-    expect(detectAccountName(state)).toBe("Ata do Sérgio");
+    expect(detectAccountName(state)).toBe("Ata do Márcio");
   });
 
   it("sem token na sessão, não sabe o nome e deixa passar", () => {
     const state = parseSession(file({ cookies: [cookie(".microsoft.com")], origins: [] }));
     expect(detectAccountName(state)).toBeNull();
     expect(sessionProblem(state)).toBeNull();
-    expect(accountNameFor("Ata do Sérgio", state)).toBe("Ata do Sérgio");
+    expect(accountNameFor("Ata do Márcio", state)).toBe("Ata do Márcio");
   });
 
   it("recusa a sessão da conta de uma pessoa", () => {
-    const state = parseSession(file(withTokens(jwt({ name: "Sergio Alexandre De Carvalho", preferred_username: "sergio@empresa.com" }))));
-    expect(sessionProblem(state)).toMatch(/Sergio Alexandre De Carvalho.*dizer que é a ata/);
-    expect(() => accountNameFor("Ata do Sérgio", state)).toThrow(TeamsAccountError);
+    const state = parseSession(file(withTokens(jwt({ name: "Marcio Antonio De Lima", preferred_username: "marcio@empresa.com" }))));
+    expect(sessionProblem(state)).toMatch(/Marcio Antonio De Lima.*dizer que é a ata/);
+    expect(() => accountNameFor("Ata do Márcio", state)).toThrow(TeamsAccountError);
   });
 
   it("aceita conta cujo nome diz que é a ata e usa esse nome", () => {
-    const state = parseSession(file(withTokens(jwt({ name: "Ata Sérgio", preferred_username: "ata@empresa.com" }))));
+    const state = parseSession(file(withTokens(jwt({ name: "Ata Márcio", preferred_username: "ata@empresa.com" }))));
     expect(sessionProblem(state)).toBeNull();
-    expect(accountNameFor("Ata do Sérgio", state)).toBe("Ata Sérgio");
+    expect(accountNameFor("Ata do Márcio", state)).toBe("Ata Márcio");
   });
 });

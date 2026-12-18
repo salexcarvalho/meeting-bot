@@ -70,7 +70,7 @@ Monorepo, conforme o plan.md:
   - `docker-compose.gpu.yml` com reserva de GPU para `worker-gpu` e `ollama`.
 - [X] T012 Atualizar `.env.example` e `.env`:
   - remover `TRANSCRIPTION_PROVIDER`, `ASR_ENGINE`, `ASR_QUANTIZATION`, `WHISPER_*`, `DEEPGRAM_API_KEY`, `ANTHROPIC_*`;
-  - adicionar `LOCAL_ONLY=true`, `AGENT_TOKEN` (gerado com `openssl rand -hex 32` no `.env`), `APP_TIMEZONE=America/Sao_Paulo`, `USER_DISPLAY_NAME=Sérgio`, `OLLAMA_MODEL=qwen3.5:4b`, `OLLAMA_KEEP_ALIVE=30m`, `ASR_MODEL=large-v3-turbo`, `ASR_COMPUTE_TYPE=int8_float16`, `LIVE_EXTRACT_*` e `EGRESS_ALLOWLIST`;
+  - adicionar `LOCAL_ONLY=true`, `AGENT_TOKEN` (gerado com `openssl rand -hex 32` no `.env`), `APP_TIMEZONE=America/Sao_Paulo`, `USER_DISPLAY_NAME=Márcio`, `OLLAMA_MODEL=qwen3.5:4b`, `OLLAMA_KEEP_ALIVE=30m`, `ASR_MODEL=large-v3-turbo`, `ASR_COMPUTE_TYPE=int8_float16`, `LIVE_EXTRACT_*` e `EGRESS_ALLOWLIST`;
   - manter a permissão 600.
 
 ---

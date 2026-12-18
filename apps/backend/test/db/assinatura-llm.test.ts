@@ -59,7 +59,7 @@ describe.skipIf(!enabled)("geração com a assinatura via host-agent (HTTP + Pos
     await pool.query(`UPDATE meetings SET status = 'done' WHERE id = $1`, [id]);
     await pool.query(
       `INSERT INTO transcript_segments (meeting_id, speaker, text, start_seconds, end_seconds, channel, pass)
-       VALUES ($1, 'Sérgio', 'Vamos usar fila de mensagens entre os serviços.', 0, 5, 'mic', 'final')`,
+       VALUES ($1, 'Márcio', 'Vamos usar fila de mensagens entre os serviços.', 0, 5, 'mic', 'final')`,
       [id],
     );
     const item = await call(who, "POST", `/meetings/${id}/items`, {

@@ -286,7 +286,7 @@ Each user has their own settings:
 | Variable | Default | Usage |
 |---|---|---|
 | `AGENT_TOKEN` | — | Secret shared with the host-agent (≥ 32 characters) |
-| `USER_DISPLAY_NAME` | `Sérgio` | Microphone channel name |
+| `USER_DISPLAY_NAME` | `Usuário` | Microphone channel name |
 | `APP_TIMEZONE` | `America/Sao_Paulo` | Timezone for the agenda and the meeting minutes |
 | `WORKING_DAYS` | `1,2,3,4,5` | Days with an agenda (ISO, 1 = Monday … 7 = Sunday). Outside them there is no reminder or automatic recording |
 | `ASR_MODEL` / `ASR_COMPUTE_TYPE` | `large-v3-turbo` / `int8_float16` | Whisper on the worker |

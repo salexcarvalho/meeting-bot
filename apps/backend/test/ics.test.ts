@@ -21,7 +21,7 @@ describe("parseIcs", () => {
     expect(o.end.toISOString()).toBe("2026-09-17T14:00:00.000Z");
     expect(o.organizer).toBe("Maria Souza");
     expect(o.attendees).toEqual([
-      { name: "Sérgio Carvalho", email: "sergio@exemplo.gov.br" },
+      { name: "Márcio Lima", email: "marcio@exemplo.gov.br" },
       { name: "Marcos Lima", email: "marcos@exemplo.gov.br" },
     ]);
     expect(o.url).toBe(

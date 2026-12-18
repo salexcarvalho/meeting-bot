@@ -1,7 +1,7 @@
 import type { DisplayIdentity } from "@meeting-bot/contracts";
 
 // Nome com que o bot entra na reunião. Constituição, princípio II: o próprio nome diz que é o
-// gravador da ata (ex.: "Ata do Sérgio"), sem sufixo. Nome que não diz isso ganha "Ata de" na
+// gravador da ata (ex.: "Ata do Márcio"), sem sufixo. Nome que não diz isso ganha "Ata de" na
 // frente, para ninguém achar que é uma pessoa ouvindo ao vivo.
 
 const MAX_BASE = 30;

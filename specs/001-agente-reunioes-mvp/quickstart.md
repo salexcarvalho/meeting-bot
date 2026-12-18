@@ -17,7 +17,7 @@ Guia para provar, de ponta a ponta, que o MVP funciona. Os detalhes de API estã
   `canberra-gtk-play`, `xdg-open`, `ffmpeg` e `uv`.
 - `.env` baseado no `.env.example`, com:
   - `POSTGRES_PASSWORD` e `AGENT_TOKEN` (`openssl rand -hex 32`);
-  - `USER_DISPLAY_NAME=Sérgio` e `APP_TIMEZONE=America/Sao_Paulo`;
+  - `USER_DISPLAY_NAME=Márcio` e `APP_TIMEZONE=America/Sao_Paulo`;
   - `COMPOSE_FILE=docker-compose.yml:docker-compose.gpu.yml`;
   - opcional: `HF_TOKEN`, com os termos do modelo de diarização aceitos no Hugging Face.
 
@@ -69,7 +69,7 @@ Resultado esperado: tudo verde.
    captura nos dois canais.
 3. Falar ao microfone e tocar um áudio no computador, por exemplo
    `pw-play scratchpad/audio/reuniao.wav`.
-4. Em ≤ 20 s, o texto aparece na tela da reunião: a fala do microfone como "Sérgio" e o áudio
+4. Em ≤ 20 s, o texto aparece na tela da reunião: a fala do microfone como "Márcio" e o áudio
    tocado como "Remoto".
 5. A tela mostra o tempo decorrido, os canais, o atraso e a GPU.
 6. Ficar em silêncio após o fim previsto: em ~3 min, o status vira **Transcrevendo** e depois

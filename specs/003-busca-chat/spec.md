@@ -19,7 +19,7 @@ isolamento por dono).
 
 ### User Story 1 - Buscar nas minhas reuniões (Priority: P1)
 
-O Sérgio digita um termo ou uma frase na busca ("kafka", "prazo do certificado", "quem ficou de revisar a
+O Márcio digita um termo ou uma frase na busca ("kafka", "prazo do certificado", "quem ficou de revisar a
 política de retenção") e recebe, numa lista única, os trechos mais relevantes de todas as reuniões que ele
 pode ler: falas da transcrição, trechos da ata, itens (decisões, riscos, pendências…) e ADRs. Cada resultado
 mostra a reunião, a data, o projeto, o tipo e um trecho com os termos em destaque. Achar "certificados"
@@ -96,7 +96,7 @@ backfill.
 
 ### User Story 3 - Perguntar às minhas reuniões (chat com citações) (Priority: P2)
 
-O Sérgio abre a aba **Perguntar** e escreve em linguagem natural: "O que ficou decidido sobre o Kafka?",
+O Márcio abre a aba **Perguntar** e escreve em linguagem natural: "O que ficou decidido sobre o Kafka?",
 "Quais pendências o João assumiu nas reuniões do Portal SES?". O sistema recupera os trechos mais relevantes
 (mesma busca híbrida), monta o contexto e o LLM **local** responde em português, com marcadores [1], [2] que
 são citações clicáveis: cada uma mostra a reunião, a data e o horário do trecho (ou o item/ADR) e abre a

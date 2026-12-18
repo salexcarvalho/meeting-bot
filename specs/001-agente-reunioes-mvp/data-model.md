@@ -26,7 +26,7 @@ audit_log
 ### users
 
 A tabela não muda. O nome exibido do dono da máquina vem da configuração (`USER_DISPLAY_NAME`,
-padrão "Sérgio").
+padrão "Usuário").
 
 ### meetings
 

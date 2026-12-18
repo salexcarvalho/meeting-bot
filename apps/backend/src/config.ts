@@ -136,7 +136,7 @@ export const config = {
   cookieSecure: process.env.COOKIE_SECURE === "true",
   sessionTtlHours: int("SESSION_TTL_HOURS", 24 * 7),
   appTimezone: process.env.APP_TIMEZONE || "America/Sao_Paulo",
-  userDisplayName: process.env.USER_DISPLAY_NAME || "Sérgio",
+  userDisplayName: process.env.USER_DISPLAY_NAME || "Usuário",
   /** dias com agenda (ISO, segunda = 1 … domingo = 7): fora deles não há lembrete nem gravação automática */
   workingDays: parseWorkingDays(process.env.WORKING_DAYS),
 

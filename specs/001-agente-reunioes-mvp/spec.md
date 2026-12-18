@@ -12,7 +12,7 @@
 
 ### User Story 1 - Agenda do dia e alertas antes da reunião (Priority: P1)
 
-O Sérgio importa o convite da reunião (arquivo de calendário exportado do Outlook/Teams) ou
+O Márcio importa o convite da reunião (arquivo de calendário exportado do Outlook/Teams) ou
 cadastra a reunião manualmente. A tela **Hoje** lista as reuniões do dia em ordem de horário com
 seu estado. Antes de cada reunião, mesmo com o navegador fechado, o computador exibe alertas
 persistentes com som aos 15, 5 e 1 minuto, com as opções **Entrar** (abre a reunião no navegador)
@@ -47,7 +47,7 @@ navegador e verificar os três alertas com som; clicar em **Entrar** abre o link
 
 ### User Story 2 - Gravação automática e transcrição ao vivo (Priority: P1)
 
-No horário da reunião a gravação começa sozinha, captando separadamente a voz do Sérgio
+No horário da reunião a gravação começa sozinha, captando separadamente a voz do Márcio
 (microfone) e o áudio dos demais participantes (som da reunião). A tela da reunião em andamento
 mostra tempo decorrido, estado da gravação e da transcrição, uso da GPU e a transcrição
 aparecendo progressivamente. A gravação termina quando o horário previsto passou e houve 3
@@ -57,7 +57,7 @@ minutos sem fala, ou quando o usuário clica em **Parar**.
 
 **Independent Test**: agendar uma reunião para daqui a 2 minutos com 5 minutos de duração, falar
 ao microfone e tocar um áudio de outra pessoa no computador; verificar texto aparecendo com
-atraso curto, identificação "Sérgio" x demais, e parada automática após 3 minutos de silêncio
+atraso curto, identificação "Márcio" x demais, e parada automática após 3 minutos de silêncio
 depois do horário de término.
 
 **Acceptance Scenarios**:
@@ -110,7 +110,7 @@ de origem.
 ### User Story 4 - Pós-reunião: transcrição final, ata e ADRs (Priority: P2)
 
 Quando a gravação termina, o sistema produz uma transcrição final mais precisa que substitui a
-ao vivo, com o Sérgio identificado pelo microfone e os demais como Speaker 1, Speaker 2...
+ao vivo, com o Márcio identificado pelo microfone e os demais como Speaker 1, Speaker 2...
 (renomeáveis). Em seguida gera a ata no template definido e sugestões de ADR para as decisões
 arquiteturais.
 
@@ -145,7 +145,7 @@ sugestão de ADR quando houver decisão arquitetural.
 ### User Story 5 - Revisão humana dos itens (Priority: P2)
 
 Todo item gerado pelo agente (decisões, ADRs, responsáveis, prazos, requisitos, riscos,
-pendências) nasce como **proposto**. O Sérgio pode editar, aprovar ou rejeitar cada item, e
+pendências) nasce como **proposto**. O Márcio pode editar, aprovar ou rejeitar cada item, e
 cada mudança fica registrada.
 
 **Why this priority**: a IA local erra (inventa ou duplica itens); sem revisão, o conteúdo não
@@ -264,7 +264,7 @@ verificar ata e itens gerados para ele.
   atraso típico de até 20 segundos em relação à fala.
 - **FR-015**: Cada trecho MUST registrar horário relativo ao início, canal e falante.
 - **FR-016**: O canal do microfone MUST ser atribuído ao usuário (nome configurável, padrão
-  "Sérgio") sem necessidade de identificação por voz.
+  "Márcio") sem necessidade de identificação por voz.
 - **FR-017**: Ao fim da gravação, o sistema MUST produzir uma transcrição final que substitui a
   ao vivo, com falantes remotos distintos rotulados como Speaker 1, Speaker 2...
 - **FR-018**: Usuários MUST poder renomear rótulos de falantes, refletindo em toda a reunião.
@@ -378,7 +378,7 @@ verificar ata e itens gerados para ele.
 
 ## Assumptions
 
-- Usuário principal único (Sérgio) no computador onde o agente roda; o sócio pode ter login
+- Usuário principal único (o dono da máquina) no computador onde o agente roda; o sócio pode ter login
   próprio para consultar, mas alertas e gravação são da máquina local.
 - O usuário participa das reuniões pelo Teams/Meet no navegador deste computador (Modo
   Assistente) e usa fone ou microfone interno; com alto-falante pode haver eco entre canais.
@@ -387,7 +387,7 @@ verificar ata e itens gerados para ele.
 - Reuniões em português do Brasil.
 - Recorrências são expandidas para os próximos 30 dias a cada importação.
 - "Sem fala" significa ausência de voz detectada em ambos os canais.
-- O nome exibido do usuário para o canal do microfone é configurável e padrão "Sérgio".
+- O nome exibido do usuário para o canal do microfone é configurável e padrão "Usuário".
 - Qualidade da IA local é limitada (medições em docs/analise/agente-local.md §14); a revisão
   humana é parte do fluxo, não exceção.
 - Separação de falantes remotos depende de um modelo local que exige aceite de termos de uso

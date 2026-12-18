@@ -97,7 +97,7 @@ const md = renderAta({
   timezone: "America/Sao_Paulo",
   items,
   adrs,
-  speakers: ["Sérgio", "Carlos"],
+  speakers: ["Márcio", "Carlos"],
   analysis,
   legacyAta: null,
 });
@@ -132,25 +132,25 @@ describe("renderAta", () => {
 
   it("usa nomes de falantes e participantes do convite", () => {
     const body = sectionBody("Participantes");
-    expect(body).toContain("- Sérgio");
+    expect(body).toContain("- Márcio");
     expect(body).toContain("- Carlos");
     expect(body).toContain("- Ana Souza");
   });
 
   it("o convite do dono não repete o nome dele nos participantes", () => {
     const withSelf = renderAta({
-      meeting: { ...meeting, attendees: [{ name: "Sérgio Alex Carvalho", email: "sergio@example.com" }, ...meeting.attendees] },
+      meeting: { ...meeting, attendees: [{ name: "Márcio Antonio Lima", email: "marcio@example.com" }, ...meeting.attendees] },
       timezone: "America/Sao_Paulo",
       items,
       adrs,
-      speakers: ["Sérgio", "Carlos"],
-      self: { name: "Sérgio", email: "Sergio@Example.com" },
+      speakers: ["Márcio", "Carlos"],
+      self: { name: "Márcio", email: "Marcio@Example.com" },
       analysis,
       legacyAta: null,
     });
     const body = withSelf.slice(withSelf.indexOf("## Participantes"), withSelf.indexOf("## Objetivo"));
-    expect(body.match(/Sérgio/g)).toHaveLength(1);
-    expect(body).not.toContain("Sérgio Alex Carvalho");
+    expect(body.match(/Márcio/g)).toHaveLength(1);
+    expect(body).not.toContain("Márcio Antonio Lima");
     expect(body).toContain("- Ana Souza");
   });
 

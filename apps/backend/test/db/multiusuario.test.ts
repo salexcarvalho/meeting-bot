@@ -471,14 +471,14 @@ describe.skipIf(!enabled)("plataforma multiusuário (HTTP + Postgres)", async ()
       };
 
       expect((await call("mu-ana", "GET", "/me")).json.teamsAccount).toMatchObject({ connected: false });
-      expect((await send({ accountName: "Sérgio Carvalho" })).status).toBe(400);
-      expect((await send({ accountName: "Ata do Sérgio" }, "não é json")).status).toBe(400);
-      expect((await send({ accountName: "Ata do Sérgio" }, JSON.stringify({ cookies: [] }))).status).toBe(400);
+      expect((await send({ accountName: "Márcio Lima" })).status).toBe(400);
+      expect((await send({ accountName: "Ata do Márcio" }, "não é json")).status).toBe(400);
+      expect((await send({ accountName: "Ata do Márcio" }, JSON.stringify({ cookies: [] }))).status).toBe(400);
       expect((await call("mu-ana", "PUT", "/me/agent/teams-account", new FormData())).status).toBe(400);
 
-      const ok = await send({ accountName: "Ata do Sérgio" });
+      const ok = await send({ accountName: "Ata do Márcio" });
       expect(ok.status).toBe(200);
-      expect(ok.json.teamsAccount).toMatchObject({ connected: true, accountName: "Ata do Sérgio", expired: false });
+      expect(ok.json.teamsAccount).toMatchObject({ connected: true, accountName: "Ata do Márcio", expired: false });
       expect(JSON.stringify(ok.json)).not.toContain("valor-secreto-123");
 
       const stored = (await pool.query(`SELECT session_enc FROM teams_accounts WHERE user_id = $1`, [ids["mu-ana"]])).rows[0];
@@ -490,16 +490,16 @@ describe.skipIf(!enabled)("plataforma multiusuário (HTTP + Postgres)", async ()
         ...state,
         origins: [{ origin: "https://teams.microsoft.com", localStorage: [{ name: "t", value: `eyJhbGciOiJub25lIn0.${b64({ name, preferred_username: "x@empresa.com" })}.assinatura` }] }],
       });
-      const person = await send({ accountName: "Ata do Sérgio" }, JSON.stringify(tokenState("Sergio Alexandre De Carvalho")));
+      const person = await send({ accountName: "Ata do Márcio" }, JSON.stringify(tokenState("Marcio Antonio De Lima")));
       expect(person.status).toBe(400);
-      expect(person.json.error).toMatch(/Sergio Alexandre De Carvalho/);
+      expect(person.json.error).toMatch(/Marcio Antonio De Lima/);
 
       // outro usuário não vê a conta
       expect((await call("mu-bia", "GET", "/me")).json.teamsAccount.connected).toBe(false);
 
       // Teams: entra com a conta; Meet: continua convidado com o nome da configuração
       const teams = await resolveBotIdentity(ids["mu-ana"], undefined, "teams");
-      expect(teams.name).toBe("Ata do Sérgio");
+      expect(teams.name).toBe("Ata do Márcio");
       expect(teams.account?.state).toEqual(state);
       const meet = await resolveBotIdentity(ids["mu-ana"], undefined, "meet");
       expect(meet.account).toBeUndefined();
@@ -514,13 +514,13 @@ describe.skipIf(!enabled)("plataforma multiusuário (HTTP + Postgres)", async ()
       const flagged = (await call("mu-ana", "GET", "/me")).json.teamsAccount;
       expect(flagged.problem).toMatch(/Ana Souza/);
       expect((await resolveBotIdentity(ids["mu-ana"], undefined, "teams")).account).toBeUndefined();
-      expect((await send({ accountName: "Ata do Sérgio" })).json.teamsAccount.problem).toBeNull();
+      expect((await send({ accountName: "Ata do Márcio" })).json.teamsAccount.problem).toBeNull();
 
       // sessão vencida aparece na tela e some ao reconectar
       const { markTeamsSessionExpired } = await import("../../src/users/teamsAccount");
       await markTeamsSessionExpired(ids["mu-ana"]);
       expect((await call("mu-ana", "GET", "/me")).json.teamsAccount.expired).toBe(true);
-      expect((await send({ accountName: "Ata do Sérgio" })).json.teamsAccount.expired).toBe(false);
+      expect((await send({ accountName: "Ata do Márcio" })).json.teamsAccount.expired).toBe(false);
 
       // chave trocada: o bot volta a entrar como convidado em vez de quebrar
       await pool.query(`UPDATE teams_accounts SET session_enc = '\\x00' WHERE user_id = $1`, [ids["mu-ana"]]);
@@ -672,7 +672,7 @@ describe.skipIf(!enabled)("plataforma multiusuário (HTTP + Postgres)", async ()
       expect(res.json.error).toMatch(/Gere a ata primeiro/);
       await pool.query(
         `INSERT INTO transcript_segments (meeting_id, speaker, text, start_seconds, end_seconds, channel, pass)
-         VALUES ($1, 'Sérgio', 'Vamos adotar fila de mensagens.', 0, 4, 'mic', 'final')`,
+         VALUES ($1, 'Márcio', 'Vamos adotar fila de mensagens.', 0, 4, 'mic', 'final')`,
         [id],
       );
     });

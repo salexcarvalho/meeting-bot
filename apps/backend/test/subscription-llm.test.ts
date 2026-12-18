@@ -5,7 +5,7 @@ import { HostJobError, HostJobQueue } from "../src/llm/hostJobs";
 
 const { audits, owner } = vi.hoisted(() => ({
   audits: [] as { kind: string; detail: Record<string, unknown>; userId: string | null }[],
-  owner: { current: { id: "dono", name: "Sérgio" } as { id: string; name: string } | null },
+  owner: { current: { id: "dono", name: "Márcio" } as { id: string; name: string } | null },
 }));
 vi.mock("../src/security/audit", () => ({
   audit: (kind: string, detail: Record<string, unknown>, userId: string | null = null) =>
@@ -223,7 +223,7 @@ describe("escolha da assinatura", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.resetModules();
-    owner.current = { id: "dono", name: "Sérgio" };
+    owner.current = { id: "dono", name: "Márcio" };
   });
 
   async function load(env: Record<string, string>) {

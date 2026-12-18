@@ -106,7 +106,7 @@ reunião**.
 {
   "period": { "from": "...", "to": "...", "month": "2026-11" },
   "totals": { "...": "UsageTotals" },
-  "byUser": [ { "key": "uuid-ou-instance-ou-removed", "label": "sergio", "...": "UsageTotals" } ],
+  "byUser": [ { "key": "uuid-ou-instance-ou-removed", "label": "marcio", "...": "UsageTotals" } ],
   "byPurpose": [ "..." ],
   "byProvider": [ "..." ],
   "byModel": [ "..." ],

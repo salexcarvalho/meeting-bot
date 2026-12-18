@@ -8,7 +8,7 @@ const seg = (id: number, text: string, start = id * 10): WindowSegment => ({
   channel: id % 2 ? "remote" : "mic",
   start,
   end: start + 8,
-  speakerName: id % 2 ? "Remoto" : "Sérgio",
+  speakerName: id % 2 ? "Remoto" : "Márcio",
   text,
 });
 

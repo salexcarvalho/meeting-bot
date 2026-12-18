@@ -73,7 +73,7 @@ export function validateAccountName(name: string): string {
   const trimmed = name.trim().replace(/\s+/g, " ");
   if (trimmed.length < 2 || trimmed.length > 60) throw new TeamsAccountError("Informe o nome da conta (2 a 60 caracteres).");
   if (!identifiesRecorder(trimmed)) {
-    throw new TeamsAccountError('O nome da conta precisa dizer que é a ata (ex.: "Ata do Sérgio"). Ajuste o nome da conta na Microsoft.');
+    throw new TeamsAccountError('O nome da conta precisa dizer que é a ata (ex.: "Ata do Márcio"). Ajuste o nome da conta na Microsoft.');
   }
   return trimmed;
 }

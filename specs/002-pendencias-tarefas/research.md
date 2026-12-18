@@ -29,7 +29,7 @@ recomendação como base de trabalho, sem tratá-la como decidida.
   - Cumpre sem exceção "admin não lê conteúdo alheio" e "tarefas têm dono próprio (`owner_id`), porque podem nascer
     de uma reunião compartilhada" (§9 do plano).
   - O compartilhamento de reunião (`meeting_shares`) existe no banco, mas **não tem tela** hoje; o dono real é um só
-    (`sergio`). Delegar ou compartilhar tarefas agora seria construir regras de visibilidade sem uso real.
+    (`marcio`). Delegar ou compartilhar tarefas agora seria construir regras de visibilidade sem uso real.
   - Cada pessoa organiza o próprio trabalho a partir dos itens compartilhados, sem tocar na lista do outro.
 - **Alternativas:**
   - Delegável (`assignee_id`): exige consultas `owner OR assignee`, regras de edição por papel e decidir se o
@@ -89,11 +89,11 @@ recomendação como base de trabalho, sem tratá-la como decidida.
   - ou é um único token igual ao **primeiro nome** (3+ letras) de `display_name` ou `real_name`.
 
   Qualquer coisa fora disso é "outra pessoa".
-- **Motivo:** o LLM escreve o responsável como o falante disse ("Sérgio", "eu"), e o aprovador é quase sempre quem
+- **Motivo:** o LLM escreve o responsável como o falante disse ("Márcio", "eu"), e o aprovador é quase sempre quem
   falou; o falso negativo só custa um clique (**Virar tarefa**), enquanto o falso positivo colocaria tarefa alheia na
   lista, então a regra é conservadora.
 - **Alternativas:** casar com a lista de participantes do convite (`meetings.attendees`): ajudaria a desambiguar dois
-  "Sérgio", mas o campo está incompleto em reunião sem convite; fica como melhoria. Pedir a escolha ao aprovar:
+  "Márcio", mas o campo está incompleto em reunião sem convite; fica como melhoria. Pedir a escolha ao aprovar:
   contraria Q1 = A.
 
 ## R6. Do prazo dito à data (`parseDueText`)
