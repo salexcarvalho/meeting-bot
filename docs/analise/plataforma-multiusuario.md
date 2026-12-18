@@ -2,7 +2,7 @@
 
 - **Data:** 2026-09-16
 - **Base:** código em `apps/*` depois do MVP (`specs/001-agente-reunioes-mvp`) e da constituição 1.1.0.
-- **Referência visual:** `/home/salexcarvalho/Pessoal/Financeiro/web`. O app se chama "Bússola"; a cor principal é teal, e os neutros puxam para o mesmo matiz.
+- **Referência visual:** app financeiro pessoal do autor, fora deste repositório. O app se chama "Bússola"; a cor principal é teal, e os neutros puxam para o mesmo matiz.
 
 > **Atualização 2026-11-18:** o `OllamaProvider` (LLM local) foi removido (constituição 3.0.0). Todo LLM é
 > externo e exige `ALLOW_EXTERNAL_LLM=true`; os provedores são `claude` (assinatura, padrão), `codex` e
@@ -343,7 +343,7 @@ Rota/Job ──► AIOrchestrator.run(purpose, meeting, user)
 |---|---|---|
 | Q1 | LLM externo (OpenRouter/OpenAI) na análise? | **Opcional, por flag** (`ALLOW_EXTERNAL_LLM`). O local continua padrão e o ao vivo é sempre local. Constituição 1.2.0; implementação na F3. Em 2026-09-17: a análise inteira pode ir ao OpenRouter, o modelo vem do `.env`, os botões perguntam a cada clique e a análise automática usa o OpenRouter se o `.env` mandar (constituição 1.3.0). |
 | Q2 | Admin lê transcrições e documentos de outros usuários? | **Não**, só metadados. Ninguém recebe `meetings.read_all`. |
-| Q3 | Destino das 7 reuniões do `teste-claude` | Criar `sergio` (SUPER_ADMIN, `AGENT_OWNER`), transferir as reuniões e desativar o `teste-claude`. |
+| Q3 | Destino das 7 reuniões do `teste-claude` | Criar o usuário dono (SUPER_ADMIN, `AGENT_OWNER`), transferir as reuniões e desativar o `teste-claude`. |
 | Q4 | Host-agent próprio do sócio | **No futuro** (backlog: token por usuário e agendador por máquina). Hoje há um só, o do `AGENT_OWNER`. |
 | Q5 | Imagem na reunião | 2026-09-16: sem imagem. 2026-09-17: câmera virtual com o ícone do agente (constituição 1.6.0). Ainda em 2026-09-17, depois de ver na chamada: **só iniciais** — a câmera fica desligada (`BOT_CAMERA=false`), porque o quadro de vídeo parece apresentação e o avatar na lista exigiria entrar logado numa conta. |
 | Q6 | Sufixo obrigatório | `assistente gravando` (formato `Nome - assistente gravando`). |
@@ -462,7 +462,7 @@ Typecheck e build também passaram.
 
 **2026-09-17 — nome do assistente sem sufixo:**
 
-- Pedido do usuário: tirar "assistente gravando" do nome. Tirar todo aviso não foi aceito (gravação escondida de terceiros, Princípio II). Decisão dele entre as alternativas: **o próprio nome diz o que é**, ex.: "Ata do Sérgio".
+- Pedido do usuário: tirar "assistente gravando" do nome. Tirar todo aviso não foi aceito (gravação escondida de terceiros, Princípio II). Decisão dele entre as alternativas: **o próprio nome diz o que é**, ex.: "Ata do usuário".
 - Constituição 2.1.0. `BOT_IDENTITY_SUFFIX` deixou de existir. `recorderName` (`bot/identity.ts`, com testes) mantém nomes com "ata", "gravação", "record" ou "transcrição" e põe "Ata de" na frente dos outros; "Meu nome" vira "Ata de <nome>".
 - Importação `.ics` avisa quando o arquivo traz só a ocorrência do dia, sem a regra de repetição (`partialSeries`): o Outlook exportou a ocorrência, não a série. Decisão do usuário: só avisar, sem repetição criada no app.
 

@@ -1,6 +1,6 @@
 # Servidor de teste no VPS (Dokploy)
 
-Ambiente de teste com a mesma aplicação, rodando fora do computador do Sérgio. Decisões dele em
+Ambiente de teste com a mesma aplicação, rodando fora do computador do usuário. Decisões dele em
 2026-09-17: transcrição final pelo **Deepgram via OpenRouter**, ata e ADR pela **assinatura do
 Claude** (login feito no próprio servidor), **domínio com HTTPS** pelo Dokploy e **cópia do banco**
 desta máquina para começar.
@@ -10,9 +10,9 @@ desta máquina para começar.
 > dono, e não só no computador dele. Use senhas fortes, HTTPS e apague o ambiente quando o teste
 > acabar.
 
-## O que muda em relação à máquina do Sérgio
+## O que muda em relação à máquina do usuário
 
-| | Máquina do Sérgio | VPS de teste |
+| | Máquina do usuário | VPS de teste |
 |---|---|---|
 | Transcrição final | Whisper na GPU | Deepgram via OpenRouter (`ASR_PROVIDER=openrouter`) |
 | Transcrição ao vivo | sim (worker local) | **não** (`BOT_LIVE_TRANSCRIPTION=false`): o ao vivo é sempre local |
@@ -43,7 +43,7 @@ O assistente entra nas reuniões a partir do servidor: funciona mesmo com o comp
 6. **Usuário**: no terminal do Dokploy (ou por SSH), dentro da pasta do compose:
 
    ```bash
-   docker compose exec backend npm run user:create -- sergio --role=SUPER_ADMIN
+   docker compose exec backend npm run user:create -- admin --role=SUPER_ADMIN
    ```
 
 7. **Login da assinatura** (uma vez; fica no volume `clihome`):
@@ -62,7 +62,7 @@ O assistente entra nas reuniões a partir do servidor: funciona mesmo com o comp
 servidor, então pede confirmação.
 
 ```bash
-# do computador do Sérgio, com o backend local ocioso
+# do computador do usuário, com o backend local ocioso
 scripts/vps-copiar-dados.sh usuario@ip-do-vps /etc/dokploy/compose/meeting-bot-xxxx/code
 ```
 

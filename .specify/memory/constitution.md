@@ -51,7 +51,7 @@ Histórico anterior (2.0.0 → 2.1.0)
 - Versão: 2.0.0 → 2.1.0 (MINOR: o aviso de gravação sai do sufixo e passa para o próprio nome;
   decisão do usuário em 2026-09-17)
 - Princípio modificado: II. Respeito às Políticas da Organização — sem sufixo; o nome do bot MUST
-  dizer que é a ata ou a gravação (ex.: "Ata do Sérgio"); nome que não diz ganha "Ata de" na frente.
+  dizer que é a ata ou a gravação (ex.: "Ata do usuário"); nome que não diz ganha "Ata de" na frente.
 - Artefatos dependentes: apps/backend/src/bot/identity.ts, apps/backend/src/config.ts, .env.example,
   .env.vps.example, README.md, CLAUDE.md, docs/ARCHITECTURE.md
 - TODOs adiados: nenhum
@@ -241,7 +241,7 @@ organização permite enviar.
   manual.
 - O bot convidado (Modo Agente) só entra por admissão explícita na reunião e MUST se identificar
   como gravação: o próprio nome na sala MUST dizer que é a ata ou a gravação (ex.: "Ata do
-  Sérgio"), sem sufixo. Nome sem "ata", "gravação", "record" ou "transcrição" entra com "Ata de" na
+  usuário"), sem sufixo. Nome sem "ata", "gravação", "record" ou "transcrição" entra com "Ata de" na
   frente; entrar só com o nome de uma pessoa não é permitido. O bot MUST NOT se passar por uma
   pessoa presente. Sem conta conectada, ele entra como convidado anônimo, então a
   reunião mostra as iniciais do nome — convidado não tem foto. Com `BOT_CAMERA=true` (desligado

@@ -1,7 +1,7 @@
 name: meeting-bot
 
 # Versão de teste no servidor (VPS com Dokploy). Diferenças para o docker-compose.yml da máquina
-# do Sérgio (decisões do usuário em 2026-09-17):
+# do usuário (decisões do usuário em 2026-09-17):
 # - sem GPU: a transcrição final vai para o ASR externo (Deepgram via OpenRouter) e não há passe
 #   ao vivo (BOT_LIVE_TRANSCRIPTION=false; o ao vivo é sempre local, constituição 1.1.0);
 # - ata e ADR pela assinatura do Claude, executada no serviço "agent-cli" (o backend nunca vê o

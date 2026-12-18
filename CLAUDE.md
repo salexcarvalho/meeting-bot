@@ -27,7 +27,7 @@ agente arquiteto, memória pesquisável.
 - Multiusuário (plano em `docs/analise/plataforma-multiusuario.md`):
   - RBAC e isolamento por dono;
   - admin não lê conteúdo alheio;
-  - assistente sem sufixo, mas com nome que diz que é a ata (ex.: "Ata do Sérgio"; sem "ata"/"gravação" entra como "Ata de <nome>") e sem foto na reunião (convidado anônimo só mostra iniciais); câmera virtual com o ícone do agente existe, mas desligada por padrão (`BOT_CAMERA`);
+  - assistente sem sufixo, mas com nome que diz que é a ata (ex.: "Ata do usuário"; sem "ata"/"gravação" entra como "Ata de <nome>") e sem foto na reunião (convidado anônimo só mostra iniciais); câmera virtual com o ícone do agente existe, mas desligada por padrão (`BOT_CAMERA`);
   - no Teams, o dono pode conectar uma conta Microsoft dedicada ao agente (constituição 2.2.0): o bot entra logado com o nome da conta (que precisa dizer que é a ata); sessão cifrada por usuário gerada com `npm run teams:login`, sem senha guardada;
   - host-agent grava só as reuniões de `AGENT_OWNER` (host-agent do sócio fica para o futuro).
 
